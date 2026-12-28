@@ -1,71 +1,55 @@
-# Neural Network Basics: Built From Scratch
+# Neural Network Basics
 
-This repository contains a foundational implementation of basic **Artificial Neural Networks (ANN)** built entirely **from scratch** using Python and NumPy, without relying on high-level deep learning frameworks like TensorFlow or PyTorch.
+> **Archived learning project.** This repository is kept as a record and is not developed further.
 
-The primary goal of this project is to gain a deep, fundamental understanding of how neural networks work, including the core mathematical concepts and algorithms behind them.
+A two-layer neural network written with NumPy only, including the backward pass, and trained on MNIST and CIFAR-10. PyTorch's `torchvision` is used only to download CIFAR-10.
 
----
+## Contents
 
-## 🎯 Project Overview
+| File | Purpose |
+| --- | --- |
+| `neural_network.py` | Linear, ReLU and softmax layers, cross-entropy loss and the network class |
+| `neural_network.ipynb` | The same classes, trained on MNIST for 20 epochs |
+| `neural_network_cifar10.ipynb` | Imports `neural_network.py` and trains on grayscale CIFAR-10 for 500 epochs |
 
-This project focuses on **object classification** tasks, specifically for image recognition, by implementing Multi-Layer Perceptrons (MLP) from the ground up.
+The network is `input → linear → ReLU → linear → ReLU → softmax`, with He initialization and mini-batch gradient descent (batch size 64, learning rate 0.1).
 
-### Key Features and Implemented Concepts:
+## Results
 
-* **Custom Neural Network Class:** A flexible structure allowing definition of layer counts, node sizes, and activation functions.
-* **Forward Propagation:** Implemented matrix multiplications (`np.dot`) to calculate weighted sums.
-* **Activation Functions:** Implementation of non-linear activation functions, including:
-    * **Sigmoid**
-    * **(Likely) ReLU** (Rectified Linear Unit)
-    * **(Likely) Softmax** (for the output layer in classification).
-* **Backpropagation:** The core algorithm for calculating gradients and updating weights.
-* **Loss Function:** Implementation of a suitable loss function for classification (e.g., Cross-Entropy or Mean Squared Error).
-* **Optimization:** Basic implementation of **Gradient Descent** for training the model.
+| Data set | Hidden units | Test accuracy |
+| --- | --- | --- |
+| MNIST | 10 | 94.06% |
+| CIFAR-10, grayscale | 256 | 35.68% |
 
----
+These are the outputs saved in the notebooks. The MNIST notebook sets no random seed, so results differ between runs: a new run on 28 December 2026 reached 86.04%. The CIFAR-10 training was not repeated in full.
 
-## 📁 Datasets
-
-The project uses popular benchmark datasets to train and test the scratch-built models:
-
-1.  **MNIST (Modified National Institute of Standards and Technology):** Used for **handwritten digit recognition**. (Input: 28x28 grayscale images).
-2.  **CIFAR-10:** Used for training on more complex **object classification** tasks across 10 classes (e.g., animals, vehicles).
-
----
-
-## 🛠️ Technologies and Requirements
-
-The project deliberately limits dependencies to ensure the focus remains on the core mathematical implementation.
-
-* **Python 3.x**
-* **NumPy:** Essential for efficient matrix and vector operations.
-* **Jupyter Notebook:** Used for the interactive development and analysis of the models (`.ipynb` files).
-
-### Installation
-
-Clone the repository and install the necessary dependencies:
+## Getting started
 
 ```bash
-git clone [https://github.com/Decuayer/neural-network-basics.git](https://github.com/Decuayer/neural-network-basics.git)
+git clone https://github.com/Decuayer/neural-network-basics.git
 cd neural-network-basics
-pip install -r requirements.txt 
-# Note: If requirements.txt is not available, you likely only need:
-# pip install numpy jupyter
-````
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+jupyter lab
+```
 
------
+- **CIFAR-10** is downloaded by the notebook into `data/`.
+- **MNIST** is not downloaded. Get the files from [Kaggle](https://www.kaggle.com/datasets/hojjatk/mnist-dataset) and unpack them into `dataset/`, so that for example `dataset/train-images-idx3-ubyte/train-images-idx3-ubyte` exists.
 
-## 🚀 How to Run
+## Known limitations
 
-The core logic and training examples are contained within the Jupyter Notebooks:
+- A ReLU is applied to the output layer before the softmax. Output units can stop learning, which is a likely reason for the spread between runs.
+- The CIFAR-10 network overfits: in the last ten epochs the training accuracy varies between 72% and 93%, but the test accuracy is 35.68%.
+- The softmax does not guard against overflow for large inputs.
+- There are no automated tests.
 
-1.  Start a Jupyter server in the project directory:
-    ```bash
-    jupyter notebook
-    ```
-2.  Open and run the following notebooks sequentially:
-      * `neural_network.ipynb`: Contains the simple, generic neural network implementation.
-      * `neural_network_cifar10.ipynb`: Demonstrates the application of the model to the CIFAR-10 dataset.
-      * `neural_network.py`: (If present) The standalone Python script version of the model.
+## Sources and license
 
-Follow the instructions and comments within the notebooks to understand the step-by-step process of model creation, training, and evaluation.
+The author's own work is under the [MIT License](LICENSE). It does not cover:
+
+- **MNIST reader:** the `MnistDataloader` class and the image preview come from the Kaggle notebook [Read MNIST Dataset](https://www.kaggle.com/code/hojjatk/read-mnist-dataset) by Hojjat Khodabakhsh.
+- **MNIST:** Y. LeCun, C. Cortes and C. J. C. Burges, *The MNIST database of handwritten digits*.
+- **CIFAR-10:** A. Krizhevsky, [*Learning Multiple Layers of Features from Tiny Images*](https://www.cs.toronto.edu/~kriz/cifar.html), 2009.
+
+The data sets are not included in this repository.
